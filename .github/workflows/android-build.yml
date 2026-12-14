@@ -1,1 +1,43 @@
 
+name: Arshidoox Android APK Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Android APK
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y wget unzip openjdk-17-jdk
+
+      - name: Find and extract project
+        run: |
+          ZIP=$(find . -maxdepth 2 -iname "Arshidoox-v*.zip" | head -n 1)
+          if [ -z "$ZIP" ]; then
+            echo "Project ZIP not found"
+            exit 1
+          fi
+          mkdir project
+          unzip -q "$ZIP" -d project
+          find project -name project.godot -print
+
+      - name: Install Godot
+        run: |
+          wget -q https://github.com/godotengine/godot/releases/download/4.3.1-stable/Godot_v4.3.1-stable_linux.x86_64.zip
+          unzip -q Godot_v4.3.1-stable_linux.x86_64.zip
+          chmod +x Godot_v4.3.1-stable_linux.x86_64
+          sudo mv Godot_v4.3.1-stable_linux.x86_64 /usr/local/bin/godot
+
+      - name: Build status
+        run: |
+          godot --version
+          echo "Godot installed successfully."
+          echo "Android export templates and SDK still need to be configured."
