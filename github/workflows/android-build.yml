@@ -1,7 +1,7 @@
 
 name: Arshidoox Android APK Build
 
-on:
+"on":
   workflow_dispatch:
 
 jobs:
